@@ -1,9 +1,11 @@
 {
   "cardtrace": {
+    "classic": true,
     "name": "卡迹（CardTrace）",
     "defaultLanguage": "zh-hans"
   },
   "imgmark": {
+    "classic": true,
     "name": "ImgMark",
     "defaultLanguage": "zh-hans"
   },

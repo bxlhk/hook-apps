@@ -1,0 +1,62 @@
+.policy-header {
+  margin-bottom: 28px;
+  --header-muted: #666;
+  --header-link: #1a5fb4;
+}
+
+.policy-path {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin: 0 0 16px;
+  color: var(--header-muted);
+}
+
+.policy-header a { color: var(--header-link); }
+.policy-path a { text-decoration: underline; }
+
+.policy-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  margin: 0;
+}
+
+.policy-header .meta {
+  margin-top: 12px;
+  color: var(--header-muted);
+  font-size: 0.95rem;
+}
+
+.policy-header .meta p { margin: 4px 0; }
+.policy-header nav { font-size: 0.95rem; }
+.policy-header .document-nav { margin-top: 24px; }
+.policy-header .language-nav { margin-top: 8px; }
+
+.policy-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy-header li + li::before {
+  content: "|" / "";
+  color: var(--header-muted);
+  margin: 0 10px;
+}
+
+.policy-header nav a { text-decoration: none; }
+.policy-header nav a:hover, .policy-header nav a:focus-visible { text-decoration: underline; }
+.policy-header nav a[aria-current="page"] { color: inherit; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .policy-header h1 { font-size: 1.7rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .policy-header { --header-muted: #b2b7c2; --header-link: #9cc8ff; }
+}

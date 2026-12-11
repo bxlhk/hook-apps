@@ -98,8 +98,17 @@ async function collectDocuments(apps, locales) {
         const heading = tokens[1].children.map(({ type, content, children }) =>
           type === 'image' ? markdown.renderer.renderInlineAsText(children) : content
         ).join('');
-        const html = markdown.renderer.render(tokens.slice(3), markdown.options, environment);
-        documents.push({ type, route, language, heading, html });
+        const body = tokens.slice(3);
+        let metadata = '';
+        if (body[0]?.type === 'paragraph_open') {
+          const lines = body[1].content.split('\n');
+          if (lines.every((line) => /^(?:(?:版本号|生效日期|更新日期)：|(?:Version|Effective date|Updated date): )/.test(line))) {
+            metadata = `<div class="meta">${lines.map((line) => `<p>${escape(line)}</p>`).join('')}</div>`;
+            body.splice(0, 3);
+          }
+        }
+        const html = markdown.renderer.render(body, markdown.options, environment);
+        documents.push({ type, route, language, heading, metadata, html });
       }
     }
     const documentOrder = Object.keys(locales[app.defaultLanguage].documents);
@@ -152,6 +161,7 @@ ${links.map((link) => `<li>${link}</li>`).join('\n')}
     ['index.html', fill(layout, {
       lang: escape(home.lang),
       title: escape(home.home),
+      stylesheet: 'document',
       body: fill(index, { title: escape(home.home), apps: cards }),
     })],
   ]);
@@ -169,18 +179,21 @@ ${links.map((link) => `<li>${link}</li>`).join('\n')}
         const { name, lang } = locales[item.language];
         return `<a href="${item.route}" lang="${escape(lang)}" hreflang="${escape(lang)}"${item === doc ? ' aria-current="page"' : ''}>${escape(name)}</a>`;
       });
+      const navigation = renderNavigation(locale.navigation, navigationLinks, 'document-nav');
       const body = fill(document, {
+        metadata: doc.metadata,
         home: escape(locale.home),
         appId: app.id,
         appName: escape(app.name),
         heading: escape(doc.heading),
-        navigation: renderNavigation(locale.navigation, navigationLinks, 'document-nav'),
+        navigation,
         languages: languageLinks.length > 1 ? renderNavigation(locale.languages, languageLinks, 'language-nav') : '',
         content: doc.html,
       });
       pages.set(`${doc.route.slice(1)}.html`, fill(layout, {
         lang: escape(locale.lang),
         title: escape(doc.heading),
+        stylesheet: app.classic ? 'classic' : 'document',
         body,
       }));
     }

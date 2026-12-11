@@ -1,3 +1,5 @@
+@import url("./policy-header.css");
+
 :root {
   color-scheme: light dark;
   --background: #fafaf9;
@@ -112,8 +114,7 @@ h1 {
   font-weight: 500;
 }
 
-.language-group ul,
-.document-header ul {
+.language-group ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -125,53 +126,6 @@ h1 {
   min-height: 2.75rem;
   width: fit-content;
   font-weight: 500;
-}
-
-.document-header {
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.breadcrumb,
-.document-header ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-.breadcrumb {
-  margin: 0 0 1rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.breadcrumb a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-}
-
-.document-nav { margin-top: 1.125rem; }
-.language-nav { margin-top: 0.5rem; }
-
-.document-header nav a {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.375rem;
-  min-height: 2.75rem;
-  padding: 0.375rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.9375rem;
-}
-
-.document-header nav a[aria-current="page"] {
-  background: var(--accent);
-  color: var(--text);
-  font-weight: 650;
-  text-decoration: none;
 }
 
 .link-language { color: var(--muted); }
