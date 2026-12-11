@@ -1,0 +1,41 @@
+{
+  "zh-hans": {
+    "lang": "zh-Hans",
+    "name": "简体中文",
+    "home": "App 文档",
+    "navigation": "文档导航",
+    "languages": "语言版本",
+    "table": "数据表格",
+    "documents": {
+      "privacy": "隐私政策",
+      "terms": "用户协议",
+      "support": "技术支持"
+    }
+  },
+  "zh-hant": {
+    "lang": "zh-Hant",
+    "name": "繁體中文",
+    "home": "App 文件",
+    "navigation": "文件導覽",
+    "languages": "語言版本",
+    "table": "資料表格",
+    "documents": {
+      "privacy": "隱私政策",
+      "terms": "使用者協議",
+      "support": "技術支援"
+    }
+  },
+  "en": {
+    "lang": "en",
+    "name": "English",
+    "home": "App Documentation",
+    "navigation": "Documents",
+    "languages": "Languages",
+    "table": "Data table",
+    "documents": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "support": "Support"
+    }
+  }
+}

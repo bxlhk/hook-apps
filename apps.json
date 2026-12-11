@@ -1,0 +1,14 @@
+{
+  "cardtrace": {
+    "name": "卡迹（CardTrace）",
+    "defaultLanguage": "zh-hans"
+  },
+  "imgmark": {
+    "name": "ImgMark",
+    "defaultLanguage": "zh-hans"
+  },
+  "goaljar": {
+    "name": "GoalJar",
+    "defaultLanguage": "zh-hans"
+  }
+}

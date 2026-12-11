@@ -1,0 +1,11 @@
+# 在切换旧站之前，先确认新域名及目标页面可访问。
+/privacy https://hook-apps.pages.dev/cardtrace/zh-hans/privacy 302
+/privacy.html https://hook-apps.pages.dev/cardtrace/zh-hans/privacy 302
+/terms https://hook-apps.pages.dev/cardtrace/zh-hans/terms 302
+/terms.html https://hook-apps.pages.dev/cardtrace/zh-hans/terms 302
+/support https://hook-apps.pages.dev/cardtrace/zh-hans/support 302
+/support.html https://hook-apps.pages.dev/cardtrace/zh-hans/support 302
+/imgmark-privacy https://hook-apps.pages.dev/imgmark/zh-hans/privacy 302
+/imgmark-privacy.html https://hook-apps.pages.dev/imgmark/zh-hans/privacy 302
+/imgmark-support https://hook-apps.pages.dev/imgmark/zh-hans/support 302
+/imgmark-support.html https://hook-apps.pages.dev/imgmark/zh-hans/support 302

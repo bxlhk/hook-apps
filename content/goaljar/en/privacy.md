@@ -69,5 +69,5 @@ This policy may change as the app’s features or legal requirements change. You
 
 For privacy questions, complaints, or requests to exercise your rights, please email the developer at the address below and describe your request and the relevant circumstances. To protect your information, the developer may need to verify your identity. The time limit for handling requests is determined by applicable law.
 
-**Developer and data controller:** Eric Li (李浩坤)
-**Contact email:** eric.li.sdqd@gmail.com
+**Developer and data controller:** Eric Li (李浩坤)  
+**Contact email:** <eric.li.sdqd@gmail.com>
