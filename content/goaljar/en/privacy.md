@@ -1,6 +1,6 @@
 # GoalJar Privacy Policy
 
-Effective date: December 9, 2026
+Effective date: December 14, 2026
 
 In this policy, “personal information” means information that can identify you or another person, either on its own or in combination with other information, or that relates to an identified or identifiable person.
 
