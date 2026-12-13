@@ -6,6 +6,7 @@
     "navigation": "文档导航",
     "languages": "语言版本",
     "table": "数据表格",
+    "metadataLabels": ["版本号：", "生效日期：", "更新日期："],
     "documents": {
       "privacy": "隐私政策",
       "terms": "用户协议",
@@ -19,6 +20,7 @@
     "navigation": "文件導覽",
     "languages": "語言版本",
     "table": "資料表格",
+    "metadataLabels": ["版本號：", "生效日期：", "更新日期："],
     "documents": {
       "privacy": "隱私政策",
       "terms": "使用者協議",
@@ -32,10 +34,39 @@
     "navigation": "Documents",
     "languages": "Languages",
     "table": "Data table",
+    "metadataLabels": ["Version: ", "Effective date: ", "Last updated: ", "Updated date: "],
     "documents": {
       "privacy": "Privacy Policy",
       "terms": "Terms of Use",
       "support": "Support"
+    }
+  },
+  "ja": {
+    "lang": "ja",
+    "name": "日本語",
+    "home": "アプリのドキュメント",
+    "navigation": "ドキュメント一覧",
+    "languages": "言語",
+    "table": "データ表",
+    "metadataLabels": ["バージョン：", "発効日：", "更新日："],
+    "documents": {
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約",
+      "support": "テクニカルサポート"
+    }
+  },
+  "ko": {
+    "lang": "ko",
+    "name": "한국어",
+    "home": "앱 문서",
+    "navigation": "문서 탐색",
+    "languages": "언어",
+    "table": "데이터 표",
+    "metadataLabels": ["버전: ", "시행일: ", "업데이트 날짜: "],
+    "documents": {
+      "privacy": "개인정보 처리방침",
+      "terms": "이용약관",
+      "support": "기술 지원"
     }
   }
 }

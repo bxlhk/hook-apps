@@ -85,12 +85,13 @@ async function collectDocuments(apps, locales) {
       if (!slugPattern.test(language) || !Object.hasOwn(locales, language)) {
         throw new Error(`content/${id}/${language}：请在 locales.json 配置此语言`);
       }
+      const locale = locales[language];
       for (const file of files) {
         const type = file.name.slice(0, -3);
         const route = `/${id}/${language}/${type}`;
         const source = relative(root, join(appPath, language, file.name));
         if (!slugPattern.test(type)) throw new Error(`${source}：文档文件名必须是小写标识`);
-        const environment = { tableLabel: locales[language].table };
+        const environment = { tableLabel: locale.table };
         const tokens = markdown.parse(await read(source), environment);
         if (tokens[0]?.tag !== 'h1' || !tokens[1]?.content.trim()) {
           throw new Error(`${source}：文档必须以一个非空的一级标题开头`);
@@ -102,7 +103,7 @@ async function collectDocuments(apps, locales) {
         let metadata = '';
         if (body[0]?.type === 'paragraph_open') {
           const lines = body[1].content.split('\n');
-          if (lines.every((line) => /^(?:(?:版本号|生效日期|更新日期)：|(?:Version|Effective date|Updated date): )/.test(line))) {
+          if (lines.every((line) => locale.metadataLabels.some((label) => line.startsWith(label)))) {
             metadata = `<div class="meta">${lines.map((line) => `<p>${escape(line)}</p>`).join('')}</div>`;
             body.splice(0, 3);
           }
