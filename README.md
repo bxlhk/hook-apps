@@ -1,6 +1,6 @@
 # Hook Apps 文档站
 
-CardTrace（卡迹）、ImgMark 和 GoalJar 的隐私政策、用户协议及技术支持文档集中维护在这里。Node.js 和 markdown-it 将 Markdown 构建成静态 HTML，由 Cloudflare Pages 托管。
+CardTrace（卡迹）、ImgMark 和 目标存钱（JarNest） 的隐私政策、用户协议及技术支持文档集中维护在这里。Node.js 和 markdown-it 将 Markdown 构建成静态 HTML，由 Cloudflare Pages 托管。
 
 ## 目录
 
@@ -40,10 +40,10 @@ npm run build
 
 ## 维护文档
 
-1. **新增 App**。在 `apps.json` 添加一项，键为小写 App 标识，属性为 `name` 和 `defaultLanguage`。随后在 `content/<app>/<language>/` 放入已有的 Markdown。默认语言优先显示。该语言暂时没有文档时，首页使用实际存在的语言。
+1. **新增 App**。在 `apps.json` 添加一项，键为小写 App 标识，属性为 `name` 和 `defaultLanguage`。首页显示 `name`。可通过 `localizedNames` 为各语言指定文档导航中的应用名称，未配置的语言沿用 `name`。文档标题和正文中的品牌名需在各语言的 Markdown 中维护。随后在 `content/<app>/<language>/` 放入已有的 Markdown。默认语言优先显示。该语言暂时没有文档时，首页使用实际存在的语言。
 2. **新增语言**。在对应 App 下添加语言目录和该语言的 Markdown。已有界面语言为 `zh-hans`、`zh-hant` 和 `en`。新增其他语言时，在 `locales.json` 添加语言自称、BCP 47 格式的 `lang` 值及界面文本，可参照现有条目。
 3. **新增或修改文档**。编辑相应的 `.md` 文件。第一行使用 `# 文档标题`，正文标题从 `##` 开始。生效日期、邮箱及外部链接同样写在 Markdown 中。构建会自动发现文档。增加自定义文档类型时，可在 `locales.json` 的 `documents` 中添加简短的导航名称，默认使用 Markdown 标题。语言切换仅指向同一 App、同一文档类型的已有译本。
-4. **配置图标**。把图片放在 `public/assets/`，例如 `public/assets/icons/goaljar.png`，然后在 `apps.json` 的 GoalJar 条目中添加 `"icon": "/assets/icons/goaljar.png"`。省略该属性时，首页显示 App 名称。
+4. **配置图标**。把图片放在 `public/assets/`，例如 `public/assets/icons/goaljar.png`，然后在 `apps.json` 的 目标存钱（JarNest） 条目中添加 `"icon": "/assets/icons/goaljar.png"`。省略该属性时，首页显示 App 名称。
 
 公开路径为 `/<app>/<language>/<document>`。路径标识由小写英文字母、数字和连字符组成，以字母开头。常用文档名为 `privacy`（隐私政策）、`terms`（用户协议）和 `support`（技术支持）。例如 `content/goaljar/en/privacy.md` 生成 `dist/goaljar/en/privacy.html`，访问路径为 `/goaljar/en/privacy`。站内链接以 `/` 开头，省略域名及 `.html` 后缀。[Cloudflare Pages 路径匹配与 404](https://developers.cloudflare.com/pages/configuration/serving-pages/)
 
@@ -85,7 +85,7 @@ npm run build
 ### 上线顺序和测试
 
 1. 在推送重构到 `main` 前，先暂停旧项目的生产分支自动部署，保留当前在用的线上版本。
-2. 创建新项目并按上表配置。推送后先验证新站首页、七条无后缀文档路径、GoalJar 双向语言切换、CSS 及不存在的路径返回 HTTP 404。如果实际项目域名与计划不同，在 `legacy/_redirects` 一次替换全部目标域名，并同步更新本表。
+2. 创建新项目并按上表配置。推送后先验证新站首页、七条无后缀文档路径、目标存钱（JarNest） 双向语言切换、CSS 及不存在的路径返回 HTTP 404。如果实际项目域名与计划不同，在 `legacy/_redirects` 一次替换全部目标域名，并同步更新本表。
 3. 将旧项目的构建命令清空，输出目录指向 `legacy`，恢复生产分支部署并使用包含该配置的版本重新部署。旧站规则的每行格式为 `来源路径 完整目标 URL 状态码`。[Cloudflare Pages 重定向规则](https://developers.cloudflare.com/pages/configuration/redirects/)
 4. 检查上表全部十条旧链接。先核对原请求返回 302 和正确的 `Location`，再跟随跳转，确认最终返回 200 并显示对应文档。
 

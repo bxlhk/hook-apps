@@ -185,7 +185,7 @@ ${links.map((link) => `<li>${link}</li>`).join('\n')}
         metadata: doc.metadata,
         home: escape(locale.home),
         appId: app.id,
-        appName: escape(app.name),
+        appName: escape(app.localizedNames?.[doc.language] ?? app.name),
         heading: escape(doc.heading),
         navigation,
         languages: languageLinks.length > 1 ? renderNavigation(locale.languages, languageLinks, 'language-nav') : '',

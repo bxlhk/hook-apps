@@ -10,7 +10,11 @@
     "defaultLanguage": "zh-hans"
   },
   "goaljar": {
-    "name": "GoalJar",
+    "name": "目标存钱（JarNest）",
+    "localizedNames": {
+      "zh-hans": "目标存钱",
+      "en": "JarNest"
+    },
     "defaultLanguage": "zh-hans"
   }
 }
